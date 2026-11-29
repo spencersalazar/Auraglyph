@@ -8,6 +8,16 @@
 
 #include "AGAnalytics.h"
 
+#if TARGET_OS_SIMULATOR
+
+AGAnalytics &AGAnalytics::instance()
+{
+    static AGAnalytics s_analytics;
+    return s_analytics;
+}
+
+#else
+
 #import "GAI.h"
 #import "GAIFields.h"
 #import "GAIDictionaryBuilder.h"
@@ -23,11 +33,7 @@
 
 #define VERBOSE_LOGGING (0)
 
-#if TARGET_OS_SIMULATOR
-#define DISABLE_ANALYTICS (1)
-#else
 #define DISABLE_ANALYTICS (0)
-#endif // TARGET_OS_SIMULATOR
 
 
 class AGGoogleAnalytics : public AGAnalytics
@@ -288,3 +294,4 @@ AGAnalytics &AGAnalytics::instance()
     return s_analytics;
 }
 
+#endif // TARGET_OS_SIMULATOR
