@@ -20,34 +20,34 @@ public:
     virtual ~AGAnalytics() { }
     
     /* event logging */
-    virtual void eventAppLaunch() = 0;
+    virtual void eventAppLaunch() { }
     
-    virtual void eventNodeMode() = 0;
-    virtual void eventFreedrawMode() = 0;
-    virtual void eventSave() = 0;
-    virtual void eventTrainer() = 0;
-    virtual void eventDeleteNode(const std::string &type) = 0;
+    virtual void eventNodeMode() { }
+    virtual void eventFreedrawMode() { }
+    virtual void eventSave() { }
+    virtual void eventTrainer() { }
+    virtual void eventDeleteNode(const std::string &type) { }
     
-    virtual void eventDrawNodeCircle() = 0;
-    virtual void eventDrawNodeSquare() = 0;
-    virtual void eventDrawNodeTriangleUp() = 0;
-    virtual void eventDrawNodeTriangleDown() = 0;
-    virtual void eventDrawNodeUnrecognized() = 0;
+    virtual void eventDrawNodeCircle() { }
+    virtual void eventDrawNodeSquare() { }
+    virtual void eventDrawNodeTriangleUp() { }
+    virtual void eventDrawNodeTriangleDown() { }
+    virtual void eventDrawNodeUnrecognized() { }
     
-    virtual void eventCreateNode(AGDocument::Node::Class _class, const std::string &type) = 0;
+    virtual void eventCreateNode(AGDocument::Node::Class _class, const std::string &type) { }
     
-    virtual void eventDrawFreedraw() = 0;
+    virtual void eventDrawFreedraw() { }
     
-    virtual void eventMoveNode(const std::string &type) = 0;
-    virtual void eventConnectNode(const std::string &srcType, const std::string &dstType) = 0;
-    virtual void eventOpenNodeEditor(const std::string &type) = 0;
-    virtual void eventEditNodeParamSlider(const std::string &type, const std::string &param) = 0;
-    virtual void eventEditNodeParamDrawOpen(const std::string &type, const std::string &param) = 0;
-    virtual void eventEditNodeParamDrawAccept(const std::string &type, const std::string &param) = 0;
-    virtual void eventEditNodeParamDrawDiscard(const std::string &type, const std::string &param) = 0;
+    virtual void eventMoveNode(const std::string &type) { }
+    virtual void eventConnectNode(const std::string &srcType, const std::string &dstType) { }
+    virtual void eventOpenNodeEditor(const std::string &type) { }
+    virtual void eventEditNodeParamSlider(const std::string &type, const std::string &param) { }
+    virtual void eventEditNodeParamDrawOpen(const std::string &type, const std::string &param) { }
+    virtual void eventEditNodeParamDrawAccept(const std::string &type, const std::string &param) { }
+    virtual void eventEditNodeParamDrawDiscard(const std::string &type, const std::string &param) { }
     
-    virtual void eventDrawNumeral(int num) = 0;
-    virtual void eventDrawNumeralUnrecognized() = 0;
+    virtual void eventDrawNumeral(int num) { }
+    virtual void eventDrawNumeralUnrecognized() { }
 };
 
 #endif /* AGAnalytics_hpp */
