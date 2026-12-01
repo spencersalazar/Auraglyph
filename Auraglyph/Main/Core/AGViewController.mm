@@ -251,6 +251,17 @@ static AGViewController * g_instance = nil;
     [self _updateFixedUIPosition];
 }
 
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    [self _updateFixedUIPosition];
+}
+
+- (UIRectEdge)preferredScreenEdgesDeferringSystemGestures
+{
+    return UIRectEdgeTop;
+}
+
 - (void)setupGL
 {
     [EAGLContext setCurrentContext:self.context];
@@ -724,6 +735,15 @@ GLvertex3f AGViewController_::fixedCoordinateForScreenCoordinate(const GLvertex2
 }
 
 CGRect AGViewController_::bounds() { return m_viewController.view.bounds; }
+
+CGRect AGViewController_::safeBounds()
+{
+    UIView *view = m_viewController.view;
+    UIEdgeInsets insets = view.safeAreaInsets;
+    if (@available(iOS 26.0, *))
+        insets = [view edgeInsetsForLayoutRegion:[UIViewLayoutRegion safeAreaLayoutRegionWithCornerAdaptation:UIViewLayoutRegionAdaptivityAxisHorizontal]];
+    return UIEdgeInsetsInsetRect(view.bounds, insets);
+}
 
 GLvrectf AGViewController_::screenBounds()
 {

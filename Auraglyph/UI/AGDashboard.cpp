@@ -384,13 +384,17 @@ AGDashboard::~AGDashboard()
 
 void AGDashboard::onInterfaceOrientationChange()
 {
-    CGPoint fileMenuPos = CGPointMake(10+m_fileMenu->size().x/2, 10+m_fileMenu->size().y/2);
+    CGPoint origin = m_viewController->safeBounds().origin;
+    float menuX = origin.x+10;
+    float menuY = origin.y+10+m_fileMenu->size().y/2;
+
+    CGPoint fileMenuPos = CGPointMake(menuX+m_fileMenu->size().x/2, menuY);
     m_fileMenu->setPosition(m_viewController->fixedCoordinateForScreenCoordinate(fileMenuPos));
-    
-    CGPoint editMenuPos = CGPointMake(10+m_fileMenu->size().x*1.2+m_fileMenu->size().x/2, 10+m_fileMenu->size().y/2);
+
+    CGPoint editMenuPos = CGPointMake(menuX+m_fileMenu->size().x*1.2+m_fileMenu->size().x/2, menuY);
     m_editMenu->setPosition(m_viewController->fixedCoordinateForScreenCoordinate(editMenuPos));
-    
-    CGPoint settingsMenuPos = CGPointMake(10+m_fileMenu->size().x*2*1.2+m_fileMenu->size().x/2, 10+m_fileMenu->size().y/2);
+
+    CGPoint settingsMenuPos = CGPointMake(menuX+m_fileMenu->size().x*2*1.2+m_fileMenu->size().x/2, menuY);
     m_settingsMenu->setPosition(m_viewController->fixedCoordinateForScreenCoordinate(settingsMenuPos));
     
 //    CGPoint helpMenuPos = CGPointMake(10+m_fileMenu->size().x*3*1.2+m_fileMenu->size().x/2, 10+m_fileMenu->size().y/2);

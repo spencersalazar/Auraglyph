@@ -116,6 +116,7 @@ public:
     GLvertex3f fixedCoordinateForScreenCoordinate(const GLvertex2f& p);
 
     CGRect bounds();
+    CGRect safeBounds();
     GLvrectf screenBounds();
     
     void addTopLevelObject(AGInteractiveObject *object);
